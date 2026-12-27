@@ -6,6 +6,8 @@
 
 Плагин для Stream Dock под Windows. Показывает температуру, загрузку и мощность CPU и GPU, использование RAM и VRAM, температуру чиплетов и накопителя, свободное место и скорость сети. Проверен в Stream Dock AJAZZ 2.9.121 на AKP05E.
 
+![Кнопки SysMonitor и настройки температуры GPU в Stream Dock](docs/streamdock.png)
+
 ### Установка
 
 1. Установите Stream Dock AJAZZ для своего устройства, запустите приложение и убедитесь, что оно видит клавиатуру. Проверенная конфигурация — AKP05E, Stream Dock AJAZZ 2.9.121 и Windows x64 с .NET Framework 4.8.
@@ -35,6 +37,8 @@
 ## English
 
 A Windows plugin for Stream Dock. It displays CPU and GPU temperature, load, and power, RAM and VRAM usage, CPU chiplet and drive temperatures, free disk space, and network throughput. Tested with Stream Dock AJAZZ 2.9.121 on the AKP05E.
+
+![SysMonitor keys and GPU temperature settings in Stream Dock](docs/streamdock.png)
 
 ### Installation
 
