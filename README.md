@@ -9,7 +9,7 @@
 ### Установка
 
 1. Установите Stream Dock AJAZZ для своего устройства, запустите приложение и убедитесь, что оно видит клавиатуру. Проверенная конфигурация — AKP05E, Stream Dock AJAZZ 2.9.121 и Windows x64 с .NET Framework 4.8.
-2. На вкладке **Releases** репозитория скачайте `SysMonitor.zip` из раздела **Assets**. Если собираете из исходников, используйте архив `dist/SysMonitor.zip`.
+2. [Скачайте SysMonitor.zip из последнего релиза](https://github.com/timinson/SysMonitor/releases/latest/download/SysMonitor.zip). Если собираете из исходников, используйте архив `dist/SysMonitor.zip`.
 3. Полностью закройте Stream Dock через значок в трее. Откройте `%APPDATA%\HotSpot\StreamDock\plugins` в Проводнике и распакуйте туда архив. Если папки `plugins` нет, создайте её. Итоговый путь к манифесту — `%APPDATA%\HotSpot\StreamDock\plugins\com.local.hwinfo.temperatures.sdPlugin\manifest.json`.
 4. Запустите Stream Dock. Из раздела **SysMonitor by timinson** перетащите **Свободное место на диске** на клавишу и проверьте, что появилось число. Затем добавьте **Температура CPU** и **Температура GPU**.
 5. Для отдельной диагностики скачайте [HWiNFO с официального сайта](https://www.hwinfo.com/download/) и запустите его в режиме **Sensors-only**. Утилита устанавливается отдельно и нужна, если требуется проверить показания датчиков напрямую.
@@ -39,7 +39,7 @@ A Windows plugin for Stream Dock. It displays CPU and GPU temperature, load, and
 ### Installation
 
 1. Install Stream Dock AJAZZ for your device, start it, and make sure it detects the keypad. The tested setup is AKP05E, Stream Dock AJAZZ 2.9.121, and Windows x64 with .NET Framework 4.8.
-2. Open the repository's **Releases** tab and download `SysMonitor.zip` under **Assets**. If building from source, use `dist/SysMonitor.zip`.
+2. [Download SysMonitor.zip from the latest release](https://github.com/timinson/SysMonitor/releases/latest/download/SysMonitor.zip). If building from source, use `dist/SysMonitor.zip`.
 3. Quit Stream Dock completely from its system tray icon. Open `%APPDATA%\HotSpot\StreamDock\plugins` in File Explorer and extract the archive there. Create the `plugins` directory if needed. The manifest should be at `%APPDATA%\HotSpot\StreamDock\plugins\com.local.hwinfo.temperatures.sdPlugin\manifest.json`.
 4. Start Stream Dock. Drag **Free disk space** from **SysMonitor by timinson** onto a key and check that a value appears. Then add **CPU temperature** and **GPU temperature**.
 5. For independent diagnostics, [download HWiNFO from the official website](https://www.hwinfo.com/download/) and run it in **Sensors-only** mode. It is installed separately and is useful for checking hardware readings directly.
