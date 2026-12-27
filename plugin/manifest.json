@@ -1,0 +1,282 @@
+{
+  "SDKVersion": 1,
+  "Name": "SysMonitor by timinson",
+  "Category": "SysMonitor by timinson",
+  "CategoryIcon": "monitor",
+  "Description": "Hardware monitoring for Ajazz AKP05 and Stream Dock.",
+  "Author": "timinson",
+  "Icon": "monitor",
+  "CodePathWin": "Temperatures.exe",
+  "Version": "2.1.8",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9.121"
+  },
+  "Actions": [
+    {
+      "UUID": "com.local.hwinfo.temperatures.cpu",
+      "Name": "CPU temperature",
+      "Icon": "cpu",
+      "States": [
+        {
+          "Image": "cpu",
+          "ShowTitle": true,
+          "TitleAlignment": "middle",
+          "TitleColor": "#ffffff",
+          "FontSize": 20,
+          "FSize": 20
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    },
+    {
+      "UUID": "com.local.hwinfo.temperatures.gpu",
+      "Name": "GPU temperature",
+      "Icon": "gpu",
+      "States": [
+        {
+          "Image": "gpu",
+          "ShowTitle": true,
+          "TitleAlignment": "middle",
+          "TitleColor": "#ffffff",
+          "FontSize": 20,
+          "FSize": 20
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    },
+    {
+      "UUID": "com.local.hwinfo.temperatures.disk",
+      "Name": "Free disk space",
+      "Icon": "disk",
+      "States": [
+        {
+          "Image": "disk",
+          "ShowTitle": true,
+          "TitleAlignment": "middle",
+          "TitleColor": "#ffffff",
+          "FontSize": 16,
+          "FSize": 16
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    },
+    {
+      "UUID": "com.local.hwinfo.temperatures.cpu-load",
+      "Name": "CPU usage",
+      "Icon": "cpu-load",
+      "States": [
+        {
+          "Image": "cpu-load",
+          "ShowTitle": true,
+          "TitleAlignment": "middle",
+          "TitleColor": "#ffffff",
+          "FontSize": 20,
+          "FSize": 20
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    },
+    {
+      "UUID": "com.local.hwinfo.temperatures.gpu-load",
+      "Name": "GPU usage",
+      "Icon": "gpu-load",
+      "States": [
+        {
+          "Image": "gpu-load",
+          "ShowTitle": true,
+          "TitleAlignment": "middle",
+          "TitleColor": "#ffffff",
+          "FontSize": 20,
+          "FSize": 20
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    },
+    {
+      "UUID": "com.local.hwinfo.temperatures.vram",
+      "Name": "GPU memory",
+      "Icon": "vram",
+      "States": [
+        {
+          "Image": "vram",
+          "ShowTitle": true,
+          "TitleAlignment": "middle",
+          "TitleColor": "#ffffff",
+          "FontSize": 16,
+          "FSize": 16
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    },
+    {
+      "UUID": "com.local.hwinfo.temperatures.ram",
+      "Name": "System memory",
+      "Icon": "ram",
+      "States": [
+        {
+          "Image": "ram",
+          "ShowTitle": true,
+          "TitleAlignment": "middle",
+          "TitleColor": "#ffffff",
+          "FontSize": 16,
+          "FSize": 16
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    },
+    {
+      "UUID": "com.local.hwinfo.temperatures.cpu-power",
+      "Name": "CPU power",
+      "Icon": "cpu-power",
+      "States": [
+        {
+          "Image": "cpu-power",
+          "ShowTitle": true,
+          "TitleAlignment": "middle",
+          "TitleColor": "#ffffff",
+          "FontSize": 20,
+          "FSize": 20
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    },
+    {
+      "UUID": "com.local.hwinfo.temperatures.gpu-power",
+      "Name": "GPU power",
+      "Icon": "gpu-power",
+      "States": [
+        {
+          "Image": "gpu-power",
+          "ShowTitle": true,
+          "TitleAlignment": "middle",
+          "TitleColor": "#ffffff",
+          "FontSize": 20,
+          "FSize": 20
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    },
+    {
+      "UUID": "com.local.hwinfo.temperatures.ccd1",
+      "Name": "CCD1 temperature",
+      "Icon": "ccd1",
+      "States": [
+        {
+          "Image": "ccd1",
+          "ShowTitle": true,
+          "TitleAlignment": "middle",
+          "TitleColor": "#ffffff",
+          "FontSize": 16,
+          "FSize": 16
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    },
+    {
+      "UUID": "com.local.hwinfo.temperatures.ccd2",
+      "Name": "CCD2 temperature",
+      "Icon": "ccd2",
+      "States": [
+        {
+          "Image": "ccd2",
+          "ShowTitle": true,
+          "TitleAlignment": "middle",
+          "TitleColor": "#ffffff",
+          "FontSize": 16,
+          "FSize": 16
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    },
+    {
+      "UUID": "com.local.hwinfo.temperatures.ssd",
+      "Name": "Drive temperature",
+      "Icon": "ssd",
+      "States": [
+        {
+          "Image": "ssd",
+          "ShowTitle": true,
+          "TitleAlignment": "middle",
+          "TitleColor": "#ffffff",
+          "FontSize": 16,
+          "FSize": 16
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    },
+    {
+      "UUID": "com.local.hwinfo.temperatures.network",
+      "Name": "Network speed",
+      "Icon": "network",
+      "States": [
+        {
+          "Image": "network",
+          "ShowTitle": true,
+          "TitleAlignment": "middle",
+          "TitleColor": "#ffffff",
+          "FontSize": 16,
+          "FSize": 16
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    }
+  ]
+}

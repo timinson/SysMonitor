@@ -1,0 +1,42 @@
+{
+  "Description": "Мониторинг температур, загрузки, памяти, дисков, мощности и сети.",
+  "com.local.hwinfo.temperatures.cpu": {
+    "Name": "Температура CPU"
+  },
+  "com.local.hwinfo.temperatures.gpu": {
+    "Name": "Температура GPU"
+  },
+  "com.local.hwinfo.temperatures.disk": {
+    "Name": "Свободное место на диске"
+  },
+  "com.local.hwinfo.temperatures.cpu-load": {
+    "Name": "Загрузка CPU"
+  },
+  "com.local.hwinfo.temperatures.gpu-load": {
+    "Name": "Загрузка GPU"
+  },
+  "com.local.hwinfo.temperatures.vram": {
+    "Name": "Видеопамять GPU"
+  },
+  "com.local.hwinfo.temperatures.ram": {
+    "Name": "Оперативная память"
+  },
+  "com.local.hwinfo.temperatures.cpu-power": {
+    "Name": "Мощность CPU"
+  },
+  "com.local.hwinfo.temperatures.gpu-power": {
+    "Name": "Мощность GPU"
+  },
+  "com.local.hwinfo.temperatures.ccd1": {
+    "Name": "Температура CCD1"
+  },
+  "com.local.hwinfo.temperatures.ccd2": {
+    "Name": "Температура CCD2"
+  },
+  "com.local.hwinfo.temperatures.ssd": {
+    "Name": "Температура диска"
+  },
+  "com.local.hwinfo.temperatures.network": {
+    "Name": "Скорость сети"
+  }
+}
