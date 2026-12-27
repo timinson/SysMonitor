@@ -7,7 +7,7 @@
   "Author": "timinson",
   "Icon": "monitor",
   "CodePathWin": "Temperatures.exe",
-  "Version": "2.1.8",
+  "Version": "2.1.9",
   "OS": [
     {
       "Platform": "windows",
@@ -277,6 +277,38 @@
       ],
       "SupportedInMultiActions": false,
       "PropertyInspectorPath": "inspector.html"
+    },
+    {
+      "UUID": "com.local.hwinfo.temperatures.disk-dial",
+      "Name": "Drive selector",
+      "Icon": "disk-dial",
+      "States": [
+        {
+          "Image": "disk-dial",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Knob"
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "UUID": "com.local.hwinfo.temperatures.strip-summary",
+      "Name": "System overview",
+      "Icon": "strip-summary",
+      "States": [
+        {
+          "Image": "strip-summary",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Knob",
+        "Information",
+        "SecondaryScreen"
+      ],
+      "SupportedInMultiActions": false
     }
   ]
 }

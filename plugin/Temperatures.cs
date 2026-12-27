@@ -21,7 +21,8 @@ internal sealed class Temperatures
     static readonly string[] SensorValues = SensorActions.Concat(new[] {
         "vram-total", "ram-total", "network-up"
     }).ToArray();
-    static readonly string[] DiskActions = { "disk" };
+    static readonly string[] DiskActions = { "disk", "disk-dial" };
+    const string Summary = "strip-summary";
     static readonly Uri SensorEndpoint = new Uri("ws://127.0.0.1:15500");
     readonly Dictionary<string, string> buttons = new Dictionary<string, string>();
     readonly Dictionary<string, string> lastBrand = new Dictionary<string, string>();
@@ -36,6 +37,7 @@ internal sealed class Temperatures
         public string drive = Path.GetPathRoot(Environment.SystemDirectory).TrimEnd('\\');
         public string gpu = "";
         public string brand = "";
+        public bool temperature;
     }
 
     static string[] Drives()
@@ -69,7 +71,7 @@ internal sealed class Temperatures
                     graphics.DrawString("Monitor", font, Brushes.White, new RectangleF(0, 194, 256, 62), format);
                     icon.Save("monitor.png", ImageFormat.Png);
                 }
-                foreach (string action in SensorActions.Concat(DiskActions))
+                foreach (string action in SensorActions.Concat(DiskActions).Concat(new[] { Summary }))
                     File.WriteAllBytes(action + ".png", Convert.FromBase64String(
                         Render(Label(action), "").Substring("data:image/png;base64,".Length)));
                 return 0;
@@ -138,6 +140,33 @@ internal sealed class Temperatures
                 }
                 if (Equals(kind, "propertyInspectorDidDisappear"))
                     inspectorKey = null;
+                string activeAction;
+                if (buttons.TryGetValue(key, out activeAction) && activeAction == "disk-dial"
+                    && (Equals(kind, "dialRotate") || Equals(kind, "dialDown")))
+                {
+                    var options = settings[key];
+                    if (Equals(kind, "dialDown"))
+                        options.temperature = !options.temperature;
+                    else
+                    {
+                        object data, ticks;
+                        frame.TryGetValue("payload", out data);
+                        var rotation = data as Dictionary<string, object>;
+                        int steps;
+                        if (rotation == null || !rotation.TryGetValue("ticks", out ticks)
+                            || !Int32.TryParse(Convert.ToString(ticks, CultureInfo.InvariantCulture), out steps)
+                            || steps == 0)
+                            continue;
+                        var drives = Drives().OrderBy(item => item).ToArray();
+                        if (drives.Length == 0)
+                            continue;
+                        int index = Math.Max(0, Array.IndexOf(drives, options.drive));
+                        options.drive = drives[(index + steps % drives.Length + drives.Length) % drives.Length];
+                    }
+                    await Send(dock, new { @event = "setSettings", context = key, payload = options }, token);
+                    await UpdateButton(dock, key, activeAction, token);
+                    continue;
+                }
                 if ((Equals(kind, "willAppear") || Equals(kind, "didReceiveSettings")
                     || Equals(kind, "sendToPlugin") || Equals(kind, "propertyInspectorDidAppear"))
                     && frame.TryGetValue("action", out action))
@@ -146,7 +175,7 @@ internal sealed class Temperatures
                     if (id == null || !id.StartsWith(Prefix, StringComparison.Ordinal))
                         continue;
                     string metric = id.Substring(Prefix.Length);
-                    if (!SensorActions.Contains(metric) && !DiskActions.Contains(metric))
+                    if (!SensorActions.Contains(metric) && !DiskActions.Contains(metric) && metric != Summary)
                         continue;
                     object payloadObject, config;
                     frame.TryGetValue("payload", out payloadObject);
@@ -263,7 +292,7 @@ internal sealed class Temperatures
                     await OptionsFor(dock, inspectorKey, buttons[inspectorKey], token);
             }
             foreach (var button in buttons)
-                if (disks == (button.Value == "disk"))
+                if (button.Value == Summary || button.Value == "disk-dial" || disks == (button.Value == "disk"))
                     await UpdateButton(dock, button.Key, button.Value, token);
         }
         finally { gate.Release(); }
@@ -272,6 +301,11 @@ internal sealed class Temperatures
     async Task UpdateButton(ClientWebSocket dock, string key, string action, CancellationToken token)
     {
         Options options = settings[key];
+        if (action == Summary || action == "disk-dial")
+        {
+            await UpdateSurface(dock, key, action, options, token);
+            return;
+        }
         double? reading = null;
         double? companion = null;
         if (action == "disk")
@@ -311,8 +345,62 @@ internal sealed class Temperatures
         lastImage[key] = value;
     }
 
+    async Task UpdateSurface(ClientWebSocket dock, string key, string action, Options options, CancellationToken token)
+    {
+        bool summary = action == Summary;
+        var data = currentFrame == null ? null : Sensors.Parse(currentFrame, "", options.drive);
+        string[] labels = summary ? new[] { "CPU", "GPU", "RAM", "FREE C:" }
+            : new[] { (options.temperature ? "DISK " : "FREE ") + options.drive };
+        string[] readings = summary
+            ? new[] { Format(data == null ? null : data[0], "F0") + "°C",
+                Format(data == null ? null : data[1], "F0") + "°C",
+                Format(data == null || data[13].GetValueOrDefault() <= 0 ? null : 100 * data[5] / data[13], "F0") + "%",
+                Format(FreeSpace("C:"), "F0") + " GB" }
+            : new[] { options.temperature
+                ? Format(data == null ? null : data[10], "F0") + "°C"
+                : Format(FreeSpace(options.drive), "F0") + " GB" };
+        string content = String.Join("|", labels.Concat(readings));
+        string previous;
+        if (lastImage.TryGetValue(key, out previous) && previous == content)
+            return;
+        if (!summary)
+            await Send(dock, new { @event = "setTitle", context = key,
+                payload = new { title = labels[0] + "\n" + readings[0], target = 0 } }, token);
+        await Send(dock, new { @event = "setImage", context = key,
+            payload = new { image = RenderSurface(labels, readings), target = 0 } }, token);
+        lastImage[key] = content;
+    }
+
+    static string RenderSurface(string[] labels, string[] readings)
+    {
+        const int tileWidth = 112;
+        bool overview = labels.Length == 4;
+        using (var bitmap = new Bitmap(224, 128))
+        using (var graphics = Graphics.FromImage(bitmap))
+        using (var labelFont = new Font("Segoe UI", overview ? 18 : 25, FontStyle.Bold, GraphicsUnit.Pixel))
+        using (var readingFont = new Font("Segoe UI", overview ? 22 : 30, FontStyle.Bold, GraphicsUnit.Pixel))
+        using (var layout = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
+        using (var stream = new MemoryStream())
+        {
+            graphics.Clear(Color.FromArgb(18, 24, 34));
+            graphics.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+            for (int index = 0; index < labels.Length; index++)
+            {
+                int left = index % 2 * tileWidth;
+                int top = overview ? index / 2 * 64 : 13;
+                int width = overview ? tileWidth : 224;
+                graphics.DrawString(labels[index], labelFont, Brushes.LightSkyBlue, new RectangleF(left, top + 4, width, overview ? 25 : 39), layout);
+                graphics.DrawString(readings[index], readingFont, Brushes.White, new RectangleF(left, top + (overview ? 28 : 44), width, overview ? 31 : 52), layout);
+            }
+            bitmap.Save(stream, ImageFormat.Png);
+            return "data:image/png;base64," + Convert.ToBase64String(stream.ToArray());
+        }
+    }
+
     static string Label(string action, string drive = "C:")
     {
+        if (action == Summary) return "SYS";
+        if (action == "disk-dial") return "DRIVES";
         if (action == "disk") return "";
         if (action == "ssd") return "DISK";
         if (action.StartsWith("ccd", StringComparison.Ordinal) || action == "vram" || action == "ram")

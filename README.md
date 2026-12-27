@@ -26,6 +26,12 @@
 - **Видеокарта.** В автоматическом режиме плагин отдаёт предпочтение дискретной карте. В настройках действия можно выбрать конкретный адаптер из списка HWInfoSever.
 - **Иконка.** Выберите клавишу в редакторе и задайте изображение штатным выбором иконки Stream Dock. Показание выводится в динамическом заголовке поверх изображения. Оставьте заголовок включённым и подберите изображение, на котором хорошо виден текст.
 
+### Крутилка и сенсорная панель AKP05E
+
+Откройте вкладку **Ручка** в Stream Dock. Перетащите **Выбор диска** на свободный сегмент панели над крутилкой. Вращайте крутилку для выбора диска и нажимайте для переключения между свободным местом и температурой.
+
+Перетащите **Сводку системы** на соседний свободный сегмент. Она показывает температуры CPU и GPU, процент использования RAM и свободное место на C:. Сводка занимает один сегмент панели.
+
 ### Ограничения
 
 Прочерк означает, что показатель недоступен. Состав датчиков зависит от оборудования и версии сервиса. Скорость сети суммируется по интерфейсам. Свободное место выводится в десятичных ГБ, а объёмы RAM и VRAM пересчитываются из МБ датчика делением на 1024.
@@ -57,6 +63,12 @@ A Windows plugin for Stream Dock. It displays CPU and GPU temperature, load, and
 - **Drive.** Select a volume in the action settings. The default is the system volume. Drive temperature requires a S.M.A.R.T. sensor associated with the selected drive letter.
 - **Graphics card.** Automatic selection prefers a discrete GPU. You can also choose an adapter from the HWInfoSever list in the action settings.
 - **Icon.** Select the key in the editor and use Stream Dock’s built-in icon chooser to set its image. The reading appears in the dynamic title over the image. Keep the title enabled and choose an image that makes the text easy to read.
+
+### AKP05E dial and touch strip
+
+Open the **Knob** tab in Stream Dock. Drag **Drive selector** onto a free strip segment above a dial. Turn the dial to select a drive and press it to switch between free space and temperature.
+
+Drag **System overview** onto an adjacent free segment. It shows CPU and GPU temperatures, RAM usage as a percentage, and free space on C:. The overview uses one strip segment.
 
 ### Limitations
 

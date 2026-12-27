@@ -38,5 +38,11 @@
   },
   "com.local.hwinfo.temperatures.network": {
     "Name": "Скорость сети"
+  },
+  "com.local.hwinfo.temperatures.disk-dial": {
+    "Name": "Выбор диска"
+  },
+  "com.local.hwinfo.temperatures.strip-summary": {
+    "Name": "Сводка системы"
   }
 }
